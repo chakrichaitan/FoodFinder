@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Finder</title>
+
+</head>
+<style>
+    body {
+    font-family: Arial;
+    background: #ece5dd;
+}
+
+.chat-box {
+    width: 400px;
+    margin: 50px auto;
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.msg {
+    margin: 10px;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.user { background: #dcf8c6; text-align: right; }
+.bot { background: #f1f0f0; }
+
+.input-container {
+    width: 400px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+    margin-left: 480px;
+}
+
+</style>
+<body>
+
+<div class="chat-box" id="chat"></div>
+
+<div class="input-container">
+    <input id="input" placeholder="Type query...">
+    <button onclick="send()">Send</button>
+    <button onclick="goBack()">Back</button>
+</div>
+</body>
+<script>
+    function send() {
+    let input = document.getElementById("input").value;
+    let chat = document.getElementById("chat");
+
+    if (!input) return;
+
+    chat.innerHTML += `<div class="msg user">${input}</div>`;
+
+    fetch(`/search/?q=${input}`)
+    .then(res => res.json())
+    .then(data => {
+        let reply = data.results.join("<br>");
+        chat.innerHTML += `<div class="msg bot">${reply}</div>`;
+    });
+
+    document.getElementById("input").value = "";
+}
+
+function goBack() {
+    document.getElementById("chat").innerHTML = "";
+}
+</script>
+</html>
